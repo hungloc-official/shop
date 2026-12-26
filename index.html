@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hưng Lộc Official — Kho Giá Tốt Chính Hãng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #EB5900;
+      --primary-hover: #D44F00;
+      --primary-soft: #FFF4ED;
+      --primary-border: #FFD9C2;
+      --dark: #111827;
+      --text: #374151;
+      --muted: #6B7280;
+      --bg: #F5F6F8;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
+      --shadow-md: 0 6px 20px rgba(17, 24, 39, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 78px;
+    }
+
+    /* HEADER ĐỒNG BỘ NHẬN DIỆN WEB.HUNGLOC.VN + CHUẨN SHOPEE */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mall-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .icon-btn.cart-btn {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .cart-badge.show {
+      display: inline-flex;
+    }
+
+    .search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar input {
+      width: 100%;
+      height: 40px;
+      padding: 0 40px 0 38px;
+      border-radius: 10px;
+      border: 1.5px solid #E5E7EB;
+      background: #F9FAFB;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--dark);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-bar input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(235, 89, 0, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      display: flex;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: #E5E7EB;
+      color: #4B5563;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.show {
+      display: flex;
+    }
+
+    /* MAIN CONTAINER */
+    .main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    /* BANNER TRƯỢT HIỆN ĐẠI */
+    .banner-slider {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .banner-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .banner-slide {
+      min-width: 100%;
+      padding: 18px 18px 20px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner-slide.slide-1 {
+      background: linear-gradient(125deg, #EB5900 0%, #FF7A1A 55%, #FF9B42 100%);
+    }
+
+    .banner-slide.slide-2 {
+      background: linear-gradient(125deg, #1E293B 0%, #334155 60%, #EB5900 100%);
+    }
+
+    .banner-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+
+    .banner-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .banner-desc {
+      font-size: 12.5px;
+      opacity: 0.94;
+      line-height: 1.4;
+    }
+
+    .banner-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+    }
+
+    .banner-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: none;
+      cursor: pointer;
+      transition: width 0.2s;
+    }
+
+    .banner-dot.active {
+      width: 20px;
+      background: #fff;
+    }
+
+    /* CAM KẾT GỌN 3 CỘT */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .trust-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .trust-item strong {
+      color: var(--primary);
+    }
+
+    /* DẢI DANH MỤC NGANG CHUẨN SHOPEE (KHÔNG RỚT DÒNG) */
+    .cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .cat-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .cat-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(235, 89, 0, 0.24);
+    }
+
+    /* TIÊU ĐỀ KHU VỰC */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* LƯỚI SẢN PHẨM 2 CỘT (DI ĐỘNG) / 3 CỘT (MÁY TÍNH) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .p-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .p-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .p-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #F9FAFB;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .p-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .p-media-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: #9A3412;
+    }
+
+    .p-media-placeholder .ph-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .p-media-placeholder .ph-name {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .p-discount {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .p-tag-corner {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(17, 24, 39, 0.78);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .p-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .p-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 36px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .p-save-pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+
+    .p-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: nowrap;
+      margin-bottom: 10px;
+      margin-top: auto;
+    }
+
+    .p-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .p-old {
+      font-size: 11.5px;
+      color: #9CA3AF;
+      text-decoration: line-through;
+      white-space: nowrap;
+    }
+
+    .p-add-btn {
+      width: 100%;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .p-add-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .p-qty-bar {
+      width: 100%;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .p-qty-bar button {
+      width: 28px;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .p-qty-bar span {
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    /* FOOTER THÔNG TIN CÔNG TY */
+    .company-footer {
+      margin-top: 24px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .company-footer strong {
+      color: var(--dark);
+    }
+
+    /* BOTTOM NAVIGATION BAR CHUẨN APP DI ĐỘNG */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 45;
+      box-shadow: 0 -2px 12px rgba(17, 24, 39, 0.06);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 6px;
+      right: calc(50% - 20px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-badge.show {
+      display: inline-flex;
+    }
+
+    /* OVERLAY & DRAWER (GIỎ HÀNG / THANH TOÁN / CHI TIẾT SP) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 680px) {
+      .overlay {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s ease;
+    }
+
+    @media (min-width: 680px) {
+      .sheet {
+        border-radius: 16px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-head h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: #F3F4F6;
+      color: var(--dark);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .sheet-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .sheet-foot {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* THANH TIẾN TRÌNH FREESHIP */
+    .freeship-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #9A3412;
+    }
+
+    .freeship-bar {
+      height: 6px;
+      background: #FED7AA;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .freeship-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .cart-item-img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #F3F4F6;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .cart-item-price {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .mini-qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #F3F4F6;
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .mini-qty button {
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-qty span {
+      min-width: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* FORM THANH TOÁN */
+    .form-row {
+      margin-bottom: 11px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--dark);
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pay-opt {
+      border: 1.5px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .pay-opt input {
+      width: auto;
+      accent-color: var(--primary);
+    }
+
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .sum-line.green {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .sum-line.grand {
+      border-top: 1px dashed #D1D5DB;
+      padding-top: 8px;
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .sum-line.grand span:last-child {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-zalo {
+      width: 100%;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: #0068FF;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .detail-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #F9FAFB;
+      margin-bottom: 12px;
+    }
+
+    .detail-bullets {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text);
+      display: grid;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .detail-bullets li::before {
+      content: "✓ ";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .order-confirm-box {
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      white-space: pre-line;
+      margin: 10px 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER CHUẨN NHẬN DIỆN HƯNG LỘC + PHONG CÁCH SHOPEE -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-left">
+          <img class="brand-logo" src="./assets/logo-hung-loc.png" alt="Hưng Lộc" onerror="this.style.display='none'" />
+          <div class="brand-meta">
+            <div class="brand-title">
+              <span>Hưng Lộc Official</span>
+              <span class="mall-badge">Kho Chính Hãng</span>
+            </div>
+            <div class="brand-sub">Đặt trực tiếp giá kho • Rẻ hơn sàn đến 15%</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn cart-btn" onclick="openCart()">
+            <span>Giỏ hàng</span>
+            <span id="headerCartBadge" class="cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <span class="search-icon">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </span>
+        <input id="searchInput" type="text" placeholder="Tìm Hippo, sữa TH, đường Biên Hòa..." oninput="handleSearch()" />
+        <button id="searchClear" class="search-clear" type="button" onclick="clearSearch()">×</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- BANNER ƯU ĐÃI -->
+    <section class="banner-slider">
+      <div id="bannerTrack" class="banner-track">
+        <div class="banner-slide slide-1">
+          <div>
+            <span class="banner-kicker">ĐẶC QUYỀN THÀNH VIÊN HƯNG LỘC</span>
+            <div class="banner-title">Đặt trực tiếp tại kho — Giảm thẳng đến 15%</div>
+            <div class="banner-desc">Tiết kiệm đến 50.000đ/thùng • Hàng chính hãng 100%, date mới mỗi tuần</div>
+          </div>
+        </div>
+        <div class="banner-slide slide-2">
+          <div>
+            <span class="banner-kicker">GIAO HÀNG NHANH TỪ KHO TP.HCM</span>
+            <div class="banner-title">Freeship nội thành TP.HCM đơn từ 350.000đ</div>
+            <div class="banner-desc">Chốt đơn 2 khung giờ 11h00 &amp; 15h30 • Đóng gói carton 3 lớp an toàn</div>
+          </div>
+        </div>
+      </div>
+      <div class="banner-dots">
+        <button type="button" class="banner-dot active" onclick="goSlide(0)"></button>
+        <button type="button" class="banner-dot" onclick="goSlide(1)"></button>
+      </div>
+    </section>
+
+    <!-- 3 CAM KẾT NGẮN GỌN -->
+    <div class="trust-strip">
+      <div class="trust-item"><strong>100%</strong> Chính hãng</div>
+      <div class="trust-item"><strong>1 đổi 1</strong> Nếu móp vỡ</div>
+      <div class="trust-item"><strong>Freeship</strong> HCM ≥ 350k</div>
+    </div>
+
+    <!-- DẢI DANH MỤC NGANG -->
+    <div id="catBar" class="cat-scroll"></div>
+
+    <!-- LƯỚI SẢN PHẨM -->
+    <div class="section-head">
+      <h2 id="sectionTitle">Sản phẩm giá kho nổi bật</h2>
+      <span id="productCount">9 sản phẩm</span>
+    </div>
+    <div id="productGrid" class="product-grid"></div>
+
+    <footer class="company-footer">
+      <strong>CÔNG TY TNHH &amp; THƯƠNG MẠI HƯNG LỘC</strong><br />
+      16/1C Nguyễn Ảnh Thủ, Ấp Hưng Lân, xã Bà Điểm, TP.HCM<br />
+      Hotline CSKH &amp; Bảo hành: <strong>0966.000.348</strong> • Website: web.hungloc.vn
+    </footer>
+  </main>
+
+  <!-- THANH MENU CỐ ĐỊNH DƯỚI ĐÁY -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" onclick="resetHome()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>Trang chủ</span>
+    </button>
+    <button type="button" class="nav-item" onclick="focusCategory()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Danh mục</span>
+    </button>
+    <button type="button" class="nav-item" onclick="openCart()">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/></svg>
+      <span>Giỏ hàng</span>
+      <span id="navCartBadge" class="nav-badge">0</span>
+    </button>
+    <a class="nav-item" href="https://zalo.me/0966000348" target="_blank" rel="noopener">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
+      <span>Zalo CSKH</span>
+    </a>
+  </nav>
+
+  <!-- POPUP CHI TIẾT SẢN PHẨM -->
+  <div id="detailOverlay" class="overlay" onclick="closeIfBackdrop(event, 'detailOverlay')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>Chi tiết sản phẩm</h3>
+        <button type="button" class="close-btn" onclick="closeOverlay('detailOverlay')">×</button>
+      </div>
+      <div id="detailBody" class="sheet-body"></div>
+      <div id="detailFoot" class="sheet-foot"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER GIỎ HÀNG & THANH TOÁN -->
+  <div id="cartOverlay" class="overlay" onclick="closeIfBackdrop(event, 'cartOverlay')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="cartTitle">Giỏ hàng của bạn</h3>
+        <button type="button" class="close-btn" onclick="closeOverlay('cartOverlay')">×</button>
+      </div>
+      <div id="cartBody" class="sheet-body"></div>
+      <div id="cartFoot" class="sheet-foot"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH KHO GIÁ TỐT HƯNG LỘC (CHỊ TRÂM DỄ CHỈNH GIÁ & LINK GOOGLE SHEETS)
+    // =========================================================================
+    const CAU_HINH = {
+      googleSheetsUrl: "https://script.google.com/macros/s/AKfycbyURLLQkU_T1X6axf3kLXaomfKqMzB5PsTacTw8Sxeq7jOlbw8pviHTqTbyJolhidnL8A/exec",
+      zaloShop: "https://zalo.me/0966000348",
+      mucFreeshipHCM: 350000,
+      phiShipHCM: 25000,
+      mucHoTroShipTinh: 500000,
+      phiShipTinhThuong: 35000,
+      phiShipTinhUuDai: 20000
+    };
+
+    const DANH_MUC = [
+      { id: "all", label: "Tất cả" },
+      { id: "hippo", label: "Nước tăng lực Hippo" },
+      { id: "th", label: "Sữa TH true MILK" },
+      { id: "duong", label: "Đường Biên Hòa" },
+      { id: "combo", label: "Combo Gia Đình" }
+    ];
+
+    const SAN_PHAM = [
+      {
+        id: "HIPPO-6",
+        cat: "hippo",
+        badge: "Bán chạy",
+        name: "Combo 6 Lon Hippo Mix 2 Vị (250ml)",
+        priceOld: 89000,
+        priceNow: 75000,
+        weight: "1.85 kg",
+        image: "./assets/hippo-combo-6.jpg",
+        bullets: [
+          "Gồm 3 Lon Vàng Original + 3 Lon Đen Black Coffee (250ml/lon)",
+          "Nhập khẩu chính ngạch Thái Lan — độc quyền phân phối bởi Hưng Lộc",
+          "Đóng gói thùng carton + chèn chống sốc, bảo hành móp vỡ 1 đổi 1"
+        ]
+      },
+      {
+        id: "HIPPO-24",
+        cat: "hippo",
+        badge: "Tiết kiệm 50k",
+        name: "Thùng 24 Lon Hippo Mix 2 Vị (250ml)",
+        priceOld: 319000,
+        priceNow: 269000,
+        weight: "7.2 kg",
+        image: "./assets/hippo-thung-24.jpg",
+        bullets: [
+          "Gồm 12 Lon Vàng Original + 12 Lon Đen Black Coffee nguyên thùng",
+          "Giảm thẳng 50.000đ so với giá sàn — lý tưởng cho gia đình & văn phòng",
+          "Date mới nhất từ tổng kho Hưng Lộc TP.HCM"
+        ]
+      },
+      {
+        id: "TH-YOGURT-12",
+        cat: "th",
+        badge: "Mẹ & Bé",
+        name: "Combo 12 Hộp Sữa Chua Uống TH true YOGURT 180ml",
+        priceOld: 139000,
+        priceNow: 119000,
+        weight: "2.5 kg",
+        image: "./assets/th-yogurt-12.jpg",
+        bullets: [
+          "Mix đủ 3 vị trái cây: 4 hộp Cam + 4 hộp Dâu + 4 hộp Việt Quất",
+          "Quy cách 12 hộp gọn nhẹ, đóng carton 3 lớp hạn chế móp hộp",
+          "Sữa lên men tự nhiên chính hãng Tập đoàn TH, date mới mỗi tuần"
+        ]
+      },
+      {
+        id: "TH-TOPKID-24",
+        cat: "th",
+        badge: "Tặng Túi Bò Sữa",
+        name: "Combo 24 Hộp Sữa TH TOPKID 110ml Mix Vị",
+        priceOld: 179000,
+        priceNow: 155000,
+        weight: "3.1 kg",
+        image: "./assets/th-topkid-24.jpg",
+        bullets: [
+          "Gồm 6 lốc (24 hộp 110ml) mix vị Dâu, Cam, Chuối lúa mạch cho bé",
+          "Tặng ngay 01 Túi đeo chéo Bò Sữa TH độc quyền chính hãng",
+          "Bổ sung Canxi, Vitamin A, D, B6 hỗ trợ chiều cao và đề kháng"
+        ]
+      },
+      {
+        id: "COMBO-GIADINH",
+        cat: "combo",
+        badge: "Độc quyền Kho",
+        name: "Combo Gia Đình: 6 Lon Hippo + 12 Hộp TH true YOGURT",
+        priceOld: 228000,
+        priceNow: 189000,
+        weight: "4.35 kg",
+        image: "./assets/combo-gia-dinh.jpg",
+        bullets: [
+          "Bộ đôi tiện lợi: Nước tăng lực Hippo cho bố mẹ + Sữa chua uống TH cho bé",
+          "Ưu đãi độc quyền khi đặt trực tiếp tại kho — tiết kiệm ngay 39.000đ",
+          "Đặt 2 combo là đạt ngay mức Freeship nội thành TP.HCM"
+        ]
+      },
+      {
+        id: "BH-ISOMALT-2",
+        cat: "duong",
+        badge: "Siêu nhẹ 0.7kg",
+        name: "Combo 2 Hộp Đường Ăn Kiêng Isomalt 250g Biên Hòa",
+        priceOld: 198000,
+        priceNow: 175000,
+        weight: "0.7 kg",
+        image: "./assets/duong-isomalt.png",
+        bullets: [
+          "Combo 2 hộp (tổng 100 gói nhỏ x 5g) tiện lợi mang theo mỗi ngày",
+          "Chiết xuất tự nhiên từ củ cải đường, vị ngọt thanh nhẹ",
+          "Phù hợp người ăn kiêng, người lớn tuổi cần kiểm soát đường huyết"
+        ]
+      },
+      {
+        id: "BH-PHEN-2",
+        cat: "duong",
+        badge: "Bếp gia đình",
+        name: "Combo 2 Túi Đường Phèn Vàng Cô Ba 1kg Biên Hòa",
+        priceOld: 133000,
+        priceNow: 115000,
+        weight: "2.2 kg",
+        image: "./assets/duong-phen-co-ba.png",
+        bullets: [
+          "Tổng 2kg đường phèn vàng thơm mật mía tự nhiên",
+          "Rất được ưa chuộng để chưng yến, nấu nước sâm, hầm táo đỏ, nấu chè",
+          "Hàng chính hãng Biên Hòa xuất trực tiếp từ tổng kho Hưng Lộc"
+        ]
+      },
+      {
+        id: "BH-MIA-TET-3",
+        cat: "duong",
+        badge: "Bao bì Tết",
+        name: "Combo 3 Túi Đường Mía Thiên Nhiên Biên Hòa 1kg (Bản Tết)",
+        priceOld: 178000,
+        priceNow: 155000,
+        weight: "3.25 kg",
+        image: "./assets/duong-mia-tet.png",
+        bullets: [
+          "Phiên bản Bao Bì Tết sang trọng, 100% mía thiên nhiên không tẩy trắng",
+          "Đa năng: làm mứt Tết, kho thịt, pha chế và nấu ăn hằng ngày",
+          "Tổng kho Hưng Lộc xuất thẳng, date mới nhất vụ Tết"
+        ]
+      },
+      {
+        id: "COCOXIM-3",
+        cat: "combo",
+        badge: "Giải nhiệt Tết",
+        name: "Combo 3 Hộp Nước Dừa Cocoxim Xiêm Xanh 1L",
+        priceOld: 193000,
+        priceNow: 169000,
+        weight: "3.4 kg",
+        image: "./assets/cocoxim-xiem-xanh.png",
+        bullets: [
+          "Combo 3 hộp 1L tiện lợi cho cả gia đình, 100% nước dừa xiêm xanh Bến Tre",
+          "Cực ngon khi uống giải nhiệt, kho thịt tàu, nấu lẩu ngày Tết",
+          "Đóng gói thùng carton chống sốc, bảo hành 1 đổi 1 từ kho Hưng Lộc"
+        ]
+      }
+    ];
+    // =========================================================================
+
+    const cart = {};
+    let activeCat = "all";
+    let searchKeyword = "";
+    let cartStep = "cart"; // 'cart' | 'checkout' | 'done'
+    let lastOrderSummary = "";
+    let slideIndex = 0;
+
+    function formatVND(n) {
+      return Number(n || 0).toLocaleString("vi-VN") + "đ";
+    }
+
+    function goSlide(idx) {
+      slideIndex = idx;
+      document.getElementById("bannerTrack").style.transform = `translateX(-${idx * 100}%)`;
+      document.querySelectorAll(".banner-dot").forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+
+    setInterval(() => goSlide((slideIndex + 1) % 2), 5000);
+
+    function renderCategories() {
+      document.getElementById("catBar").innerHTML = DANH_MUC.map((c) => `
+        <button type="button" class="cat-chip ${activeCat === c.id ? "active" : ""}" onclick="selectCat('${c.id}')">
+          ${c.label}
+        </button>
+      `).join("");
+    }
+
+    function selectCat(id) {
+      activeCat = id;
+      renderCategories();
+      renderProducts();
+    }
+
+    function handleSearch() {
+      const val = document.getElementById("searchInput").value;
+      searchKeyword = val.trim().toLowerCase();
+      document.getElementById("searchClear").classList.toggle("show", val.length > 0);
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      handleSearch();
+    }
+
+    function resetHome() {
+      activeCat = "all";
+      clearSearch();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function focusCategory() {
+      document.getElementById("catBar").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderProducts() {
+      const list = SAN_PHAM.filter((p) => {
+        const matchCat = activeCat === "all" || p.cat === activeCat;
+        const matchKey = !searchKeyword || p.name.toLowerCase().includes(searchKeyword);
+        return matchCat && matchKey;
+      });
+
+      document.getElementById("productCount").textContent = `${list.length} sản phẩm`;
+      const grid = document.getElementById("productGrid");
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Không tìm thấy sản phẩm phù hợp. Bạn thử từ khóa khác nhé!</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => {
+        const qty = cart[p.id] || 0;
+        const pct = Math.round(((p.priceOld - p.priceNow) / p.priceOld) * 100);
+        const save = p.priceOld - p.priceNow;
+        const media = p.image
+          ? `<img src="${p.image}" alt="${p.name}" loading="lazy" />`
+          : `<div class="p-media-placeholder"><div class="ph-brand">${p.brandShort || "Hưng Lộc"}</div><div class="ph-name">${p.name}</div></div>`;
+
+        const actionBtn = qty > 0
+          ? `<div class="p-qty-bar">
+               <button type="button" onclick="changeQty('${p.id}', -1)">−</button>
+               <span>${qty}</span>
+               <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+             </div>`
+          : `<button type="button" class="p-add-btn" onclick="changeQty('${p.id}', 1)">+ Thêm vào giỏ</button>`;
+
+        return `
+          <article class="p-card">
+            <div class="p-media" onclick="openDetail('${p.id}')">
+              ${media}
+              <span class="p-discount">−${pct}%</span>
+              <span class="p-tag-corner">${p.badge}</span>
+            </div>
+            <div class="p-body">
+              <div class="p-name" onclick="openDetail('${p.id}')">${p.name}</div>
+              <span class="p-save-pill">Tiết kiệm ${formatVND(save)}</span>
+              <div class="p-price-row">
+                <span class="p-price">${formatVND(p.priceNow)}</span>
+                <span class="p-old">${formatVND(p.priceOld)}</span>
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function changeQty(id, delta) {
+      const next = Math.max(0, (cart[id] || 0) + delta);
+      if (next === 0) delete cart[id];
+      else cart[id] = next;
+      updateBadges();
+      renderProducts();
+      if (document.getElementById("cartOverlay").classList.contains("open") && cartStep === "cart") {
+        renderCartDrawer();
+      }
+    }
+
+    function getCartStats(zone = "hcm") {
+      let subtotal = 0;
+      let totalOld = 0;
+      let count = 0;
+      const items = [];
+
+      SAN_PHAM.forEach((p) => {
+        const qty = cart[p.id] || 0;
+        if (qty > 0) {
+          subtotal += p.priceNow * qty;
+          totalOld += p.priceOld * qty;
+          count += qty;
+          items.push({ ...p, qty });
+        }
+      });
+
+      let shipping = 0;
+      if (subtotal > 0) {
+        if (zone === "hcm") {
+          shipping = subtotal >= CAU_HINH.mucFreeshipHCM ? 0 : CAU_HINH.phiShipHCM;
+        } else {
+          shipping = subtotal >= CAU_HINH.mucHoTroShipTinh ? CAU_HINH.phiShipTinhUuDai : CAU_HINH.phiShipTinhThuong;
+        }
+      }
+
+      return { subtotal, saving: totalOld - subtotal, shipping, total: subtotal + shipping, count, items };
+    }
+
+    function updateBadges() {
+      const { count } = getCartStats();
+      ["headerCartBadge", "navCartBadge"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.textContent = count;
+        el.classList.toggle("show", count > 0);
+      });
+    }
+
+    function openDetail(id) {
+      const p = SAN_PHAM.find((x) => x.id === id);
+      if (!p) return;
+      const save = p.priceOld - p.priceNow;
+      document.getElementById("detailBody").innerHTML = `
+        ${p.image ? `<img class="detail-img" src="${p.image}" alt="${p.name}" />` : ""}
+        <span class="p-save-pill">Giá kho tiết kiệm ${formatVND(save)} so với giá sàn</span>
+        <h4 style="font-size:16px;font-weight:800;margin:4px 0 6px;">${p.name}</h4>
+        <div class="p-price-row" style="margin-bottom:8px;">
+          <span class="p-price" style="font-size:20px;">${formatVND(p.priceNow)}</span>
+          <span class="p-old" style="font-size:13.5px;">${formatVND(p.priceOld)}</span>
+          <span style="font-size:12px;color:#6B7280;margin-left:auto;">Trọng lượng: ${p.weight}</span>
+        </div>
+        <ul class="detail-bullets">${p.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+      `;
+      document.getElementById("detailFoot").innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="p-add-btn" style="height:42px;" onclick="changeQty('${p.id}',1);closeOverlay('detailOverlay');">Thêm vào giỏ</button>
+          <button type="button" class="btn-primary" style="height:42px;" onclick="if(!cart['${p.id}'])changeQty('${p.id}',1);closeOverlay('detailOverlay');openCart('checkout');">Mua ngay</button>
+        </div>
+      `;
+      document.getElementById("detailOverlay").classList.add("open");
+    }
+
+    function openCart(step = "cart") {
+      cartStep = step;
+      renderCartDrawer();
+      document.getElementById("cartOverlay").classList.add("open");
+    }
+
+    function closeOverlay(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeIfBackdrop(e, id) {
+      if (e.target.id === id) closeOverlay(id);
+    }
+
+    function renderCartDrawer() {
+      const title = document.getElementById("cartTitle");
+      const body = document.getElementById("cartBody");
+      const foot = document.getElementById("cartFoot");
+      const stats = getCartStats("hcm");
+
+      if (cartStep === "cart") {
+        title.textContent = `Giỏ hàng của bạn (${stats.count})`;
+        if (stats.count === 0) {
+          body.innerHTML = `<div class="empty-state">Giỏ hàng đang trống.<br/>Bạn hãy chọn các Combo giá kho Hưng Lộc nhé!</div>`;
+          foot.innerHTML = `<button type="button" class="btn-primary" onclick="closeOverlay('cartOverlay')">Tiếp tục chọn hàng</button>`;
+          return;
+        }
+
+        const remain = Math.max(0, CAU_HINH.mucFreeshipHCM - stats.subtotal);
+        const pct = Math.min(100, Math.round((stats.subtotal / CAU_HINH.mucFreeshipHCM) * 100));
+        const freeMsg = remain === 0
+          ? `<strong>Chúc mừng!</strong> Đơn của bạn đã được <strong>Freeship nội thành TP.HCM</strong>.`
+          : `Mua thêm <strong>${formatVND(remain)}</strong> để được <strong>Freeship nội thành TP.HCM</strong>.`;
+
+        body.innerHTML = `
+          <div class="freeship-box">
+            <div>${freeMsg}</div>
+            <div class="freeship-bar"><div class="freeship-fill" style="width:${pct}%"></div></div>
+          </div>
+          ${stats.items.map((it) => `
+            <div class="cart-item">
+              ${it.image
+                ? `<img class="cart-item-img" src="${it.image}" alt="${it.name}" />`
+                : `<div class="cart-item-img" style="display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#9A3412;background:#FFF7ED;text-align:center;padding:4px;">Biên Hòa</div>`}
+              <div class="cart-item-info">
+                <div class="cart-item-name">${it.name}</div>
+                <div class="cart-item-price">${formatVND(it.priceNow)}</div>
+              </div>
+              <div class="mini-qty">
+                <button type="button" onclick="changeQty('${it.id}', -1)">−</button>
+                <span>${it.qty}</span>
+                <button type="button" onclick="changeQty('${it.id}', 1)">+</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+
+        foot.innerHTML = `
+          <div class="sum-line"><span>Tạm tính</span><strong>${formatVND(stats.subtotal)}</strong></div>
+          <div class="sum-line green"><span>Đã tiết kiệm</span><span>−${formatVND(stats.saving)}</span></div>
+          <button type="button" class="btn-primary" onclick="cartStep='checkout';renderCartDrawer();">Tiến hành đặt hàng →</button>
+        `;
+        return;
+      }
+
+      if (cartStep === "checkout") {
+        title.textContent = "Thông tin nhận hàng";
+        body.innerHTML = `
+          <form id="checkoutForm">
+            <div class="form-row">
+              <label>Họ và tên người nhận *</label>
+              <input id="fName" type="text" placeholder="Ví dụ: Chị Lan / Anh Minh" required />
+            </div>
+            <div class="form-row">
+              <label>Số điện thoại nhận hàng *</label>
+              <input id="fPhone" type="tel" placeholder="Ví dụ: 0909 123 456" required />
+            </div>
+            <div class="form-row">
+              <label>Khu vực giao hàng *</label>
+              <select id="fZone" onchange="refreshCheckoutSummary()">
+                <option value="hcm">Nội thành TP.HCM (Freeship đơn từ 350.000đ)</option>
+                <option value="province">Các tỉnh thành khác (35.000đ • Đơn ≥ 500k còn 20.000đ)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Địa chỉ giao hàng chi tiết *</label>
+              <textarea id="fAddress" rows="2" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành..." required></textarea>
+            </div>
+            <div class="form-row">
+              <label>Hình thức thanh toán</label>
+              <div class="pay-grid">
+                <label class="pay-opt"><input type="radio" name="fPay" value="Thanh toán khi nhận hàng (COD)" checked /><span>Tiền mặt (COD)</span></label>
+                <label class="pay-opt"><input type="radio" name="fPay" value="Chuyển khoản QR" /><span>Chuyển khoản</span></label>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Ghi chú cho Shop (không bắt buộc)</label>
+              <input id="fNote" type="text" placeholder="Ví dụ: Giao giờ hành chính..." />
+            </div>
+            <div id="checkoutSummary"></div>
+          </form>
+        `;
+        foot.innerHTML = `
+          <button type="button" id="confirmOrderBtn" class="btn-primary" onclick="submitOrder()">XÁC NHẬN ĐẶT HÀNG NGAY</button>
+        `;
+        refreshCheckoutSummary();
+        return;
+      }
+
+      if (cartStep === "done") {
+        title.textContent = "Đặt hàng thành công!";
+        body.innerHTML = `
+          <p style="font-size:13.5px;color:#15803D;font-weight:700;margin-bottom:6px;">
+            ✓ Shop đã nhận đơn của bạn vào hệ thống kho Hưng Lộc!
+          </p>
+          <p style="font-size:13px;color:#4B5563;">
+            Shop chốt đơn vào 11h00 &amp; 15h30 mỗi ngày và sẽ liên hệ xác nhận trước khi gửi hàng.
+          </p>
+          <div class="order-confirm-box">${lastOrderSummary}</div>
+        `;
+        foot.innerHTML = `
+          <button type="button" class="btn-zalo" onclick="copyAndOpenZalo()">Sao chép đơn &amp; Nhắn Zalo CSKH</button>
+          <button type="button" class="p-add-btn" style="height:40px;margin-top:8px;" onclick="closeOverlay('cartOverlay')">Về trang chủ</button>
+        `;
+      }
+    }
+
+    function refreshCheckoutSummary() {
+      const zone = document.getElementById("fZone")?.value || "hcm";
+      const s = getCartStats(zone);
+      document.getElementById("checkoutSummary").innerHTML = `
+        <div class="sum-line"><span>Tiền hàng (${s.count} món)</span><span>${formatVND(s.subtotal)}</span></div>
+        <div class="sum-line green"><span>Tiết kiệm so với giá sàn</span><span>−${formatVND(s.saving)}</span></div>
+        <div class="sum-line"><span>Phí giao hàng</span><span>${s.shipping === 0 ? "Miễn phí (0đ)" : formatVND(s.shipping)}</span></div>
+        <div class="sum-line grand"><span>Tổng thanh toán</span><span>${formatVND(s.total)}</span></div>
+      `;
+    }
+
+    async function submitOrder() {
+      const name = document.getElementById("fName").value.trim();
+      const phone = document.getElementById("fPhone").value.trim();
+      const zoneEl = document.getElementById("fZone");
+      const address = document.getElementById("fAddress").value.trim();
+      const payment = document.querySelector('input[name="fPay"]:checked').value;
+      const note = document.getElementById("fNote").value.trim();
+
+      if (!name || !phone || !address) {
+        alert("Bạn vui lòng điền đủ Họ tên, Số điện thoại và Địa chỉ giao hàng nhé!");
+        return;
+      }
+
+      const s = getCartStats(zoneEl.value);
+      const orderCode = "HL-" + String(Date.now()).slice(-6);
+      const itemText = s.items.map((x) => `${x.name} x ${x.qty}`).join(" | ");
+
+      const btn = document.getElementById("confirmOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Đang gửi đơn về kho...";
+
+      if (CAU_HINH.googleSheetsUrl) {
+        try {
+          await fetch(CAU_HINH.googleSheetsUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              orderCode,
+              name,
+              phone,
+              zone: zoneEl.selectedOptions[0].text,
+              address,
+              items: itemText,
+              subtotal: s.subtotal,
+              shipping: s.shipping,
+              total: s.total,
+              payment,
+              note
+            })
+          });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      lastOrderSummary =
+        `MÃ ĐƠN: ${orderCode}\n` +
+        `• Người nhận: ${name} — ${phone}\n` +
+        `• Địa chỉ: ${address}\n` +
+        `• Sản phẩm: ${itemText}\n` +
+        `• Tổng thanh toán: ${formatVND(s.total)} (${payment})` +
+        (note ? `\n• Ghi chú: ${note}` : "");
+
+      Object.keys(cart).forEach((k) => delete cart[k]);
+      updateBadges();
+      renderProducts();
+      cartStep = "done";
+      renderCartDrawer();
+    }
+
+    async function copyAndOpenZalo() {
+      try { await navigator.clipboard.writeText(lastOrderSummary); } catch (e) {}
+      window.open(CAU_HINH.zaloShop, "_blank");
+    }
+
+    renderCategories();
+    renderProducts();
+    updateBadges();
+  </script>
+</body>
+</html>
