@@ -1113,7 +1113,10 @@
       phiShipHCM: 25000,
       mucHoTroShipTinh: 500000,
       phiShipTinhThuong: 35000,
-      phiShipTinhUuDai: 20000
+      phiShipTinhUuDai: 20000,
+      nguongHangNangKg: 5.0,
+      // Điền thông tin tài khoản công ty khi chốt với kế toán để tự hiện mã VietQR:
+      nganHang: { bankId: "", accountNo: "", accountName: "CONG TY TNHH VA TM HUNG LOC" }
     };
 
     const DANH_MUC = [
@@ -1258,6 +1261,7 @@
     let searchKeyword = "";
     let cartStep = "cart";
     let lastOrderSummary = "";
+    let lastBankQrHtml = "";
     let slideIndex = 0;
 
     function formatVND(n) {
@@ -1370,6 +1374,7 @@
     function getCartStats(zone = "hcm") {
       let subtotal = 0;
       let totalOld = 0;
+      let totalWeightKg = 0;
       let count = 0;
       const items = [];
 
@@ -1378,21 +1383,40 @@
         if (qty > 0) {
           subtotal += p.priceNow * qty;
           totalOld += p.priceOld * qty;
+          const wNum = parseFloat(String(p.weight || "0").replace(/[^0-9.]/g, "")) || 0;
+          totalWeightKg += wNum * qty;
           count += qty;
           items.push({ ...p, qty });
         }
       });
 
+      totalWeightKg = Math.round(totalWeightKg * 100) / 100;
       let shipping = 0;
+      let isHeavyProvince = false;
+
       if (subtotal > 0) {
         if (zone === "hcm") {
           shipping = subtotal >= CAU_HINH.mucFreeshipHCM ? 0 : CAU_HINH.phiShipHCM;
         } else {
-          shipping = subtotal >= CAU_HINH.mucHoTroShipTinh ? CAU_HINH.phiShipTinhUuDai : CAU_HINH.phiShipTinhThuong;
+          if (totalWeightKg > CAU_HINH.nguongHangNangKg) {
+            isHeavyProvince = true;
+            shipping = 0;
+          } else {
+            shipping = subtotal >= CAU_HINH.mucHoTroShipTinh ? CAU_HINH.phiShipTinhUuDai : CAU_HINH.phiShipTinhThuong;
+          }
         }
       }
 
-      return { subtotal, saving: totalOld - subtotal, shipping, total: subtotal + shipping, count, items };
+      return {
+        subtotal,
+        saving: totalOld - subtotal,
+        totalWeightKg,
+        isHeavyProvince,
+        shipping,
+        total: subtotal + shipping,
+        count,
+        items
+      };
     }
 
     function updateBadges() {
@@ -1507,7 +1531,7 @@
               <label>Khu vực giao hàng *</label>
               <select id="fZone" onchange="refreshCheckoutSummary()">
                 <option value="hcm">Nội thành TP.HCM (Freeship đơn từ 350.000đ)</option>
-                <option value="province">Các tỉnh thành khác (35.000đ • Đơn ≥ 500k còn 20.000đ)</option>
+                <option value="province">Các tỉnh khác (≤5kg: 35k • >5kg: báo cước thực tế)</option>
               </select>
             </div>
             <div class="form-row">
@@ -1542,9 +1566,10 @@
             ✓ Shop đã nhận đơn của bạn vào hệ thống kho Hưng Lộc!
           </p>
           <p style="font-size:13px;color:#475569;">
-            Shop chốt đơn vào 11h00 &amp; 15h30 mỗi ngày và sẽ liên hệ xác nhận trước khi gửi hàng.
+            Shop chốt đơn vào 11h00 &amp; 15h30 mỗi ngày và sẽ nhắn Zalo xác nhận trước khi gửi hàng.
           </p>
           <div class="order-confirm-box">${lastOrderSummary}</div>
+          ${lastBankQrHtml}
         `;
         foot.innerHTML = `
           <button type="button" class="btn-zalo" onclick="copyAndOpenZalo()">Sao chép đơn &amp; Nhắn Zalo CSKH</button>
@@ -1556,11 +1581,22 @@
     function refreshCheckoutSummary() {
       const zone = document.getElementById("fZone")?.value || "hcm";
       const s = getCartStats(zone);
+      const shipLabel = s.isHeavyProvince
+        ? `<span style="color:#C2410C;font-weight:700;">Báo cước thực tế (${s.totalWeightKg}kg)</span>`
+        : (s.shipping === 0 ? "Miễn phí (0đ)" : formatVND(s.shipping));
+
+      const heavyNotice = s.isHeavyProvince
+        ? `<div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:8px 10px;font-size:12px;color:#9A3412;margin:6px 0 8px;">
+             <strong>Lưu ý đơn hàng nặng (${s.totalWeightKg}kg đi tỉnh):</strong> Shop sẽ tra cước tốt nhất từ GHTK/Viettel Post và nhắn Zalo báo trước để bạn duyệt mới gửi hàng nhé!
+           </div>`
+        : "";
+
       document.getElementById("checkoutSummary").innerHTML = `
-        <div class="sum-line"><span>Tiền hàng (${s.count} món)</span><span>${formatVND(s.subtotal)}</span></div>
+        <div class="sum-line"><span>Tiền hàng (${s.count} món • ~${s.totalWeightKg}kg)</span><span>${formatVND(s.subtotal)}</span></div>
         <div class="sum-line green"><span>Tiết kiệm so với giá sàn</span><span>−${formatVND(s.saving)}</span></div>
-        <div class="sum-line"><span>Phí giao hàng</span><span>${s.shipping === 0 ? "Miễn phí (0đ)" : formatVND(s.shipping)}</span></div>
-        <div class="sum-line grand"><span>Tổng thanh toán</span><span>${formatVND(s.total)}</span></div>
+        <div class="sum-line"><span>Phí giao hàng</span><span>${shipLabel}</span></div>
+        ${heavyNotice}
+        <div class="sum-line grand"><span>${s.isHeavyProvince ? "Tạm tính tiền hàng" : "Tổng thanh toán"}</span><span>${formatVND(s.total)}</span></div>
       `;
     }
 
@@ -1585,6 +1621,11 @@
       btn.disabled = true;
       btn.textContent = "Đang gửi đơn về kho...";
 
+      const heavyNote = s.isHeavyProvince
+        ? `[HÀNG NẶNG ${s.totalWeightKg}kg ĐI TỈNH - BÁO CƯỚC TRƯỚC KHI GỬI]`
+        : "";
+      const fullNote = [heavyNote, note].filter(Boolean).join(" | ");
+
       if (CAU_HINH.googleSheetsUrl) {
         try {
           await fetch(CAU_HINH.googleSheetsUrl, {
@@ -1602,7 +1643,7 @@
               shipping: s.shipping,
               total: s.total,
               payment,
-              note
+              note: fullNote
             })
           });
         } catch (err) {
@@ -1610,13 +1651,36 @@
         }
       }
 
+      const shipSummary = s.isHeavyProvince
+        ? `Báo cước thực tế (${s.totalWeightKg}kg)`
+        : (s.shipping === 0 ? "Miễn phí" : formatVND(s.shipping));
+
       lastOrderSummary =
         `MÃ ĐƠN: ${orderCode}\n` +
         `• Người nhận: ${name} — ${phone}\n` +
         `• Địa chỉ: ${address}\n` +
-        `• Sản phẩm: ${itemText}\n` +
-        `• Tổng thanh toán: ${formatVND(s.total)} (${payment})` +
+        `• Sản phẩm: ${itemText} (~${s.totalWeightKg}kg)\n` +
+        `• Phí ship: ${shipSummary}\n` +
+        `• ${s.isHeavyProvince ? "Tiền hàng" : "Tổng thanh toán"}: ${formatVND(s.total)} (${payment})` +
         (note ? `\n• Ghi chú: ${note}` : "");
+
+      lastBankQrHtml = "";
+      if (payment.includes("Chuyển khoản")) {
+        const b = CAU_HINH.nganHang;
+        if (b && b.bankId && b.accountNo) {
+          const qrSrc = `https://img.vietqr.io/image/${b.bankId}-${b.accountNo}-compact2.png?amount=${s.total}&addInfo=${encodeURIComponent(orderCode + " " + phone)}&accountName=${encodeURIComponent(b.accountName)}`;
+          lastBankQrHtml = `
+            <div style="text-align:center;background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:12px;margin-top:8px;">
+              <div style="font-size:12.5px;font-weight:800;color:#C2410C;margin-bottom:6px;">Quét mã VietQR thanh toán công ty</div>
+              <img src="${qrSrc}" alt="VietQR" style="max-width:200px;border-radius:8px;background:#fff;padding:4px;" />
+            </div>`;
+        } else {
+          lastBankQrHtml = `
+            <div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#9A3412;margin-top:8px;">
+              <strong>Thanh toán chuyển khoản:</strong> Shop sẽ gửi mã QR tài khoản Công ty Hưng Lộc qua Zalo <strong>0966.000.348</strong> ngay khi xác nhận đơn hàng để bạn thanh toán an toàn nhé!
+            </div>`;
+        }
+      }
 
       Object.keys(cart).forEach((k) => delete cart[k]);
       updateBadges();
